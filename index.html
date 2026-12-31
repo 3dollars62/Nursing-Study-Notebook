@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>台南三元・護理國考陪讀手帳</title>
-<meta name="description" content="自主刷題 × 智慧錯題本 × 溫柔陪你穩穩上榜。輸入學號或體驗手機號碼即可開始今日練習。" />
-<link rel="icon" href="./logo.png" type="image/png" />
+  <meta name="description" content="自主刷題 × 智慧錯題本 × 溫柔陪你穩穩上榜。輸入學號或體驗手機號碼即可開始今日練習。" />
+  <link rel="icon" href="./logo.png" type="image/png" />
 
-<!-- LINE / Facebook 網址預覽卡片設定 -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://3dollars62.github.io/Sanyuan-Nursing-Exam-Practice-System/" />
-<meta property="og:title" content="台南三元・護理國考陪讀手帳" />
-<meta property="og:description" content="自主刷題 × 智慧錯題本 × 溫柔陪你穩穩上榜。輸入學號或體驗手機號碼即可開始今日練習。" />
-<meta property="og:image" content="https://3dollars62.github.io/Sanyuan-Nursing-Exam-Practice-System/logo.png" />
+  <!-- LINE / Facebook 網址預覽卡片設定 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://3dollars62.github.io/Sanyuan-Nursing-Exam-Practice-System/" />
+  <meta property="og:title" content="台南三元・護理國考陪讀手帳" />
+  <meta property="og:description" content="自主刷題 × 智慧錯題本 × 溫柔陪你穩穩上榜。輸入學號或體驗手機號碼即可開始今日練習。" />
+  <meta property="og:image" content="https://3dollars62.github.io/Sanyuan-Nursing-Exam-Practice-System/logo.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap');
@@ -27,6 +28,7 @@
       --line-warm: #E6D8C9;
       --terra-rose: #B86F5B;
       --terra-hover: #A25D4A;
+      --terra-edge: #8E4F3E;
       --sage-olive: #94A267;
       --sage-soft: #EEF2E2;
       --slate-mist: #6F8CA3;
@@ -100,6 +102,52 @@
       box-shadow: 0 0 0 3px rgba(184, 111, 91, 0.16);
     }
 
+    /* AI 弱點分析小熊 — 款式 A：立體按壓按鈕＋右上微晃「點我✨」小氣泡 */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(6deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+    .ai-bear-btn {
+      position: relative;
+      background: var(--terra-rose);
+      color: #FFFCF7;
+      border: none;
+      border-bottom: 4px solid var(--terra-edge);
+      box-shadow: 0 6px 14px -6px rgba(142, 79, 62, 0.52);
+      transition: transform 0.12s ease, border-bottom-width 0.12s ease, background-color 0.2s ease, box-shadow 0.12s ease;
+    }
+    .ai-bear-btn:hover:not(:disabled) {
+      background: var(--terra-hover);
+    }
+    .ai-bear-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      box-shadow: 0 3px 8px -4px rgba(142, 79, 62, 0.45);
+    }
+    .ai-bear-btn:disabled {
+      background: #A8988E;
+      border-bottom-color: #88776D;
+      box-shadow: none;
+      cursor: wait;
+    }
+    .ai-click-bubble {
+      position: absolute;
+      top: -13px;
+      right: -8px;
+      background: #FFF6E0;
+      color: #8C5E2E;
+      border: 1.5px solid #DFBA7C;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(88, 66, 54, 0.14);
+      animation: gentleFloat 2.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+
     .md-table {
       width: 100%;
       border-collapse: collapse;
@@ -129,7 +177,7 @@
       align-items: center;
       white-space: nowrap;
       width: max-content;
-      animation: marqueeScroll 34s linear infinite;
+      animation: marqueeScroll 32s linear infinite;
     }
     .ticker-track:hover {
       animation-play-state: paused;
@@ -139,7 +187,7 @@
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-12 relative">
+<body class="min-h-screen flex flex-col pb-14 relative">
 
   <!-- 極淡有機水彩裝飾背景（不阻擋點擊） -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
@@ -182,39 +230,34 @@
     </div>
   </div>
 
-  <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-30 bg-[#FAF3EB]/90 backdrop-blur-md border-b border-[#E6D8C9] px-4 py-2.5">
+  <!-- 頂部導覽列（手機版標題不截斷；隱藏班導師按鈕，改由 ?page=tutor 進入） -->
+  <header class="sticky top-0 z-30 bg-[#FAF3EB]/92 backdrop-blur-md border-b border-[#E6D8C9] px-3.5 sm:px-4 py-2.5">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <!-- 手繪圓形印章三元 Logo -->
-        <img src="./logo.png" alt="台南三元" class="w-10 h-10 rounded-full object-contain bg-[#FFFCF7] border border-[#E6D8C9] p-0.5 shrink-0" />
-        <div class="truncate">
-          <h1 id="headerAppTitle" class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg tracking-wide truncate">台南三元・護理國考陪讀手帳</h1>
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <img src="./logo.png" alt="台南三元" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain bg-[#FFFCF7] border border-[#E6D8C9] p-0.5 shrink-0" />
+        <div class="min-w-0 flex-1">
+          <h1 id="headerAppTitle" class="font-serif-tc font-bold text-[#584236] text-[15px] sm:text-lg leading-tight tracking-normal sm:tracking-wide">台南三元・護理國考陪讀手帳</h1>
           <p class="text-[11px] text-[#967D6C] hidden sm:flex items-center gap-1.5">
             <span>自主刷題</span><span>·</span><span>智慧錯題本</span><span>·</span><span>溫柔陪你穩穩上榜</span>
           </p>
         </div>
       </div>
 
-      <div id="headerUserArea" class="flex items-center gap-2 shrink-0">
-        <button onclick="showView('tutorLoginView')" class="text-xs px-3 py-1.5 rounded-full border border-[#D9C7B5] bg-[#FFFCF7] text-[#6E5546] hover:bg-[#F3E9DE] font-medium transition">
-          班導師後台
-        </button>
-      </div>
+      <!-- 保留空容器，避免學生端露出後台入口 -->
+      <div id="headerUserArea" class="flex items-center gap-2 shrink-0"></div>
     </div>
   </header>
 
   <!-- 主內容容器 -->
   <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-6">
 
-    <!-- ==================== 1. 登入與體驗申請首頁（溫柔手帳單欄版） ==================== -->
+    <!-- ==================== 1. 登入與體驗申請首頁 ==================== -->
     <section id="loginView" class="space-y-7 py-2 sm:py-6">
       <div id="posterBanner" class="hidden max-w-3xl mx-auto paper-card rounded-3xl overflow-hidden">
         <div id="posterTrack" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"></div>
       </div>
 
       <div class="relative max-w-md mx-auto paper-card rounded-[26px] p-6 sm:p-8">
-        <!-- 紙膠帶與可愛手繪小熊角落插畫 -->
         <div class="washi-tape washi-tape-peach"></div>
         <div class="absolute -top-6 right-5 w-12 h-12 pointer-events-none select-none" data-doodle="bear" title="加油小熊"></div>
         <div class="absolute -bottom-3 -left-3 w-11 h-11 opacity-80 pointer-events-none select-none" data-doodle="flower"></div>
@@ -226,12 +269,12 @@
 
         <h2 class="font-serif-tc text-2xl font-bold text-[#584236] tracking-wide mb-1">學員登入</h2>
         <div class="w-20 h-3 mb-2" data-doodle="squiggle"></div>
-        <p class="text-xs sm:text-sm text-[#8C7465] mb-6 leading-relaxed">輸入您的學號（體驗同學請填手機號碼）與身分證末 4 碼，慢慢來，每天進步一點點。</p>
+        <p class="text-xs sm:text-sm text-[#8C7465] mb-5 leading-relaxed">輸入您的學號（體驗同學請填手機號碼）與身分證末 4 碼，慢慢來，每天進步一點點。</p>
 
         <form onsubmit="handleStudentLogin(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-medium text-[#6E5546] mb-1.5">學號 ／ 體驗手機號碼</label>
-            <input id="loginSid" type="text" required placeholder="placeholder="請輸入學號或體驗手機號碼"
+            <input id="loginSid" type="text" required placeholder="學號2662開頭 / 手機09xx"
               class="journal-input w-full px-4 py-3 rounded-2xl text-sm sm:text-base font-num" />
           </div>
           <div>
@@ -239,6 +282,10 @@
             <input id="loginLast4" type="password" maxlength="4" required placeholder="請輸入 4 碼驗證碼"
               class="journal-input w-full px-4 py-3 rounded-2xl text-sm sm:text-base font-num tracking-[0.25em]" />
           </div>
+
+          <!-- 登入失敗提示框（含溫柔客服引導與體驗到期報名連結） -->
+          <div id="loginErrorBox" class="hidden rounded-2xl bg-[#FAF0EC] border border-[#EBCBC4] px-4 py-3 text-xs text-[#7D3E33] space-y-2.5 leading-relaxed"></div>
+
           <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm sm:text-base tracking-wide shadow-sm transition flex items-center justify-center gap-2">
             <span>登入並翻開今日進度</span>
             <span class="w-4 h-4 inline-flex" data-doodle="tinySparkleLight"></span>
@@ -256,40 +303,91 @@
       </div>
     </section>
 
-    <!-- 3日體驗自助開通彈窗 -->
-    <div id="trialModal" class="fixed inset-0 z-40 bg-[#584236]/35 backdrop-blur-sm hidden items-center justify-center p-4">
-      <div class="relative paper-card rounded-3xl max-w-md w-full p-6">
+    <!-- 3日體驗自助開通彈窗（3 類身分別＋動態背景欄＋6 項來源管道） -->
+    <div id="trialModal" class="fixed inset-0 z-40 bg-[#584236]/35 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+      <div class="relative paper-card rounded-3xl max-w-md w-full p-6 my-auto">
         <div class="washi-tape"></div>
         <div class="flex items-center justify-between mb-4 mt-1">
           <h3 class="font-serif-tc font-bold text-lg text-[#584236] flex items-center gap-2">
             <span class="w-5 h-5 inline-flex" data-doodle="balloon"></span>
             申請 3 日免費刷題體驗
           </h3>
-          <button onclick="document.getElementById('trialModal').classList.add('hidden')" class="text-[#967D6C] hover:text-[#584236] text-lg">✕</button>
+          <button type="button" onclick="closeTrialModal()" class="text-[#967D6C] hover:text-[#584236] text-lg">✕</button>
         </div>
-        <form onsubmit="handleTrialRegister(event)" class="space-y-3.5">
+        <form onsubmit="handleTrialRegister(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-medium text-[#6E5546] mb-1">手機號碼（作為登入帳號）</label>
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">手機號碼（作為登入帳號）<span class="text-[#B86F5B]">*</span></label>
             <input id="trialPhone" type="tel" maxlength="10" required placeholder="0912345678" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm font-num" />
           </div>
-          <div>
-            <label class="block text-xs font-medium text-[#6E5546] mb-1">真實姓名</label>
-            <input id="trialName" type="text" required placeholder="請輸入姓名" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#6E5546] mb-1">真實姓名 <span class="text-[#B86F5B]">*</span></label>
+              <input id="trialName" type="text" required placeholder="請輸入姓名" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#6E5546] mb-1">身分證末 4 碼（登入密碼）<span class="text-[#B86F5B]">*</span></label>
+              <input id="trialLast4" type="text" maxlength="4" required placeholder="例：1234" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm font-num" />
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#6E5546] mb-1">身分證末 4 碼（作為登入密碼）</label>
-            <input id="trialLast4" type="text" maxlength="4" required placeholder="例如：1234" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm font-num" />
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">身分別 <span class="text-[#B86F5B]">*</span></label>
+            <select id="trialIdentity" required onchange="updateTrialBackgroundField()" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm">
+              <option value="">請選擇身分別</option>
+              <option value="在校生">在校生</option>
+              <option value="在職／已畢業">在職／已畢業</option>
+              <option value="其他">其他</option>
+            </select>
           </div>
-          <button type="submit" class="w-full py-3 rounded-2xl bg-[#859557] hover:bg-[#738249] text-[#FFFCF7] font-bold text-sm shadow-sm transition">
+          <div id="trialBackgroundWrap" class="hidden">
+            <label id="trialBackgroundLabel" class="block text-xs font-medium text-[#6E5546] mb-1">學校／年級 <span class="text-[#B86F5B]">*</span></label>
+            <input id="trialBackground" type="text" required placeholder="例：中華醫大-專四 / 敏惠-專五" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm" />
+            <p id="trialBackgroundHint" class="text-[11px] text-[#8C7465] mt-1 leading-snug"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">來源管道 <span class="text-[#B86F5B]">*</span></label>
+            <select id="trialSource" required class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm">
+              <option value="">請選擇從哪裡得知我們</option>
+              <option value="LINE官方帳號">LINE官方帳號</option>
+              <option value="IG／Threads">IG／Threads</option>
+              <option value="同學推薦">同學推薦</option>
+              <option value="校園講座">校園講座</option>
+              <option value="櫃台詢問">櫃台詢問</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+
+          <!-- 體驗註冊錯誤／重複申請提示（重複申請時同步顯示報名標語與連結） -->
+          <div id="trialErrorBox" class="hidden rounded-2xl bg-[#FAF0EC] border border-[#EBCBC4] px-3.5 py-2.5 text-xs text-[#7D3E33] space-y-2 leading-relaxed"></div>
+
+          <button id="trialSubmitBtn" type="submit" class="w-full py-3 rounded-2xl bg-[#859557] hover:bg-[#738249] disabled:opacity-60 text-[#FFFCF7] font-bold text-sm shadow-sm transition">
             立即開通並進入系統
           </button>
+          <p class="text-[11px] text-[#967D6C] text-center pt-0.5 leading-snug">
+            僅供體驗帳號登入驗證與專人開通聯繫，不作他用
+          </p>
         </form>
       </div>
     </div>
 
     <!-- ==================== 2. 學生學習儀表板 ==================== -->
     <section id="studentDashView" class="hidden space-y-5">
-      <!-- 學員戰力概況卡（雜誌扉頁極簡風） -->
+
+      <!-- 體驗帳號專屬報名引導橫幅（僅體驗生可見，可暫時收起） -->
+      <div id="trialPromoTopBanner" class="hidden rounded-2xl bg-[#F5E6D3] border border-[#DFC2A0] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
+        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+          <span class="w-6 h-6 shrink-0 inline-flex mt-0.5" data-doodle="sparkles"></span>
+          <div class="text-xs sm:text-[13px] text-[#584236] leading-relaxed">
+            <span id="trialPromoDaysBadge" class="inline-block mr-1.5 px-2 py-0.5 rounded-full bg-[#B86F5B] text-[#FFFCF7] text-[11px] font-bold font-num"></span>
+            <span id="trialPromoTopText"></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="trialPromoTopBtnWrap"></span>
+          <button type="button" onclick="dismissTrialTopBanner()" title="暫時收合" class="text-[#8C7465] hover:text-[#584236] text-sm px-1">✕</button>
+        </div>
+      </div>
+
+      <!-- 學員戰力概況卡 -->
       <div class="relative paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
         <div class="w-9 h-9 hidden sm:flex absolute top-3 right-16 opacity-60 pointer-events-none" data-doodle="blueStars"></div>
 
@@ -307,10 +405,10 @@
           </button>
         </div>
 
-        <!-- 學生端同步燈號和紙膠帶鼓勵條 -->
+        <!-- 學生端同步燈號和紙膠帶鼓勵條（體驗帳號不顯示，避免與體驗橫幅重複） -->
         <div id="stuLightBanner" class="hidden rounded-2xl border border-l-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5"></div>
 
-        <!-- 4 大數據指標（無糖果色盒，細線分隔） -->
+        <!-- 4 大數據指標 -->
         <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#ECE0D4] pt-1">
           <div class="py-2.5 sm:py-1 px-2 text-center">
             <div class="text-[11px] text-[#967D6C] font-medium flex items-center justify-center gap-1.5">
@@ -355,7 +453,7 @@
         </button>
       </div>
 
-      <!-- Tab A: 每日讀書進度（單週下拉選單版） -->
+      <!-- Tab A: 每日讀書進度 -->
       <div id="stuTabSchedule" class="paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -364,7 +462,6 @@
             </h3>
             <p class="text-xs text-[#967D6C] mt-0.5">依班別排程逐日解鎖，完成當日練習自動累積完成率</p>
           </div>
-          <!-- 單週切換器 -->
           <div id="scheduleWeekControls" class="hidden flex items-center gap-1.5">
             <button id="schedulePrevWeekBtn" type="button" onclick="changeScheduleWeekBy(-1)"
               class="w-8 h-8 rounded-full border border-[#DFCFC0] bg-[#FFFDF9] hover:bg-[#F3E9DE] disabled:opacity-35 disabled:cursor-not-allowed text-[#6E5546] flex items-center justify-center transition">
@@ -451,9 +548,9 @@
         <div id="wrongSummaryBox" class="cream-note rounded-2xl p-4 text-sm text-[#6E5546] leading-relaxed"></div>
       </div>
 
-      <!-- Tab D: 學習戰力分析（1~10 週趨勢 + AI 教練 + 科目切換雙欄格） -->
+      <!-- Tab D: 學習戰力分析 -->
       <div id="stuTabAi" class="hidden space-y-4">
-        <!-- 1. 第 1～10 週學習趨勢（手繪柔色 SVG 橫向圖） -->
+        <!-- 1. 第 1～10 週學習趨勢 -->
         <div class="paper-card rounded-[26px] p-5 sm:p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -473,25 +570,31 @@
           <div id="weeklyTooltipBar" class="rounded-2xl bg-[#F5EDE3] border border-[#E7D8C9] px-3.5 py-2.5 text-xs text-[#6E5546]"></div>
         </div>
 
-        <!-- 2. Gemini AI 弱點診斷教練（奶油紋理便利貼） -->
+        <!-- 2. AI 弱點分析小熊（款式 A 立體按壓按鈕＋右上微晃「點我✨」氣泡） -->
         <div class="relative paper-card rounded-[26px] p-5 sm:p-6 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="flex items-start gap-2.5">
-              <div class="w-9 h-9 shrink-0 mt-0.5" data-doodle="bear"></div>
+              <div class="w-10 h-10 shrink-0 mt-0.5" data-doodle="bear"></div>
               <div>
-                <h3 class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg">AI 弱點伴讀教練</h3>
-                <p id="aiQuotaLabel" class="text-xs text-[#967D6C] mt-0.5">根據您的單元作答數據，自動生成個人化讀書處方箋</p>
+                <h3 class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg">AI 弱點分析小熊</h3>
+                <p id="aiQuotaLabel" class="text-xs text-[#967D6C] mt-0.5">幫你整理單元作答數據，開出專屬讀書處方箋</p>
               </div>
             </div>
-            <button onclick="triggerAiDiagnosis()" class="px-4 py-2.5 rounded-full bg-[#6E5546] hover:bg-[#584236] text-[#FFFCF7] font-medium text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
-              <span class="w-4 h-4 inline-flex" data-doodle="sparkles"></span>
-              <span>產生最新弱點分析</span>
-            </button>
+
+            <div class="pt-3 pr-2 sm:pt-2 sm:pr-2 self-start sm:self-center w-full sm:w-auto">
+              <button id="aiRunBtn" type="button" onclick="triggerAiDiagnosis()"
+                class="ai-bear-btn w-full sm:w-auto px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5">
+                <span id="aiClickBubble" class="ai-click-bubble">點我✨</span>
+                <span id="aiBtnLabel">✨ 產生弱點分析</span>
+              </button>
+              <div id="aiBtnHint" class="text-[11px] text-[#967D6C] mt-1.5 sm:text-right font-num">建議做完新題目再按 · 約需 3～5 秒</div>
+            </div>
           </div>
+
           <div id="aiReportBox" class="hidden relative cream-note rounded-2xl p-4 sm:p-5 text-sm text-[#584236] leading-loose whitespace-pre-line"></div>
         </div>
 
-        <!-- 3. 各科戰力與單元分布（A：科目按鈕切換＋雙欄緊湊格） -->
+        <!-- 3. 各科戰力與單元分布 -->
         <div class="paper-card rounded-[26px] p-5 sm:p-6 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-serif-tc font-bold text-[#584236] text-base sm:text-lg flex items-center gap-2">
@@ -505,9 +608,9 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 作答測驗畫面（自動隱藏頁尾跑馬燈） ==================== -->
+    <!-- ==================== 3. 作答測驗畫面 ==================== -->
     <section id="quizView" class="hidden space-y-4">
-      <div class="paper-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 sticky top-[62px] z-20">
+      <div class="paper-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 sticky top-[60px] z-20">
         <div class="flex items-center gap-2">
           <span id="quizModeBadge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F8EAE5] text-[#8D4B40] border border-[#EBCBC4]">自主練習</span>
           <span id="quizProgressLabel" class="text-sm font-num font-bold text-[#584236]">第 1 / 10 題</span>
@@ -522,6 +625,9 @@
           </button>
         </div>
       </div>
+
+      <!-- 單元題數不足提醒（如 4 題單元要求抽 10 題） -->
+      <div id="quizNoticeBar" class="hidden rounded-2xl bg-[#FBEFE0] border border-[#EED3B3] px-4 py-2.5 text-xs text-[#8C5E2E]"></div>
 
       <div id="questionNavDrawer" class="hidden paper-card rounded-2xl p-4">
         <div class="text-xs text-[#967D6C] mb-2">點擊題號快速跳題：</div>
@@ -599,6 +705,15 @@
         </div>
       </div>
 
+      <!-- 體驗帳號專屬結算頁報名卡片（僅體驗生可見） -->
+      <div id="trialPromoResultCard" class="hidden rounded-3xl bg-[#F5E6D3] border border-[#DFC2A0] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#584236] leading-relaxed">
+          <div id="trialPromoResultDays" class="font-bold text-[#B86F5B] font-num mb-0.5"></div>
+          <div id="trialPromoResultText"></div>
+        </div>
+        <div id="trialPromoResultBtnWrap" class="shrink-0"></div>
+      </div>
+
       <div class="paper-card rounded-[26px] p-5 sm:p-6 space-y-4">
         <h3 class="font-serif-tc font-bold text-[#584236] text-lg flex items-center gap-2">
           <span class="w-5 h-5 inline-flex" data-doodle="tabBook"></span>本次作答逐題檢討
@@ -607,7 +722,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 班導師與行政後台 ==================== -->
+    <!-- ==================== 5. 班導師與行政後台（透過 ?page=tutor 進入） ==================== -->
     <section id="tutorLoginView" class="hidden relative max-w-md mx-auto paper-card rounded-[26px] p-6 sm:p-8 space-y-4 mt-4">
       <div class="washi-tape"></div>
       <div class="flex items-center justify-between pt-1">
@@ -632,8 +747,8 @@
     <section id="tutorDashView" class="hidden space-y-5">
       <div class="paper-card rounded-[26px] p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-serif-tc text-xl font-bold text-[#584236]">台南三元 · 班導師關懷與教研後台</h2>
-          <p class="text-xs text-[#967D6C] mt-0.5">即時掌握各梯次學員刷題燈號、批次匯入名單與查看高錯率魔王題</p>
+          <h2 class="font-serif-tc text-xl font-bold text-[#584236]">台南三元 · 班導師關懷後台</h2>
+          <p class="text-xs text-[#967D6C] mt-0.5">掌握各班種與梯次正式學員燈號、批次匯入名單與查看學生勘誤回報（教研高錯率報表請從總控表選單一鍵生成）</p>
         </div>
         <div class="flex gap-2">
           <button onclick="loadTutorDashboard()" class="text-xs px-3.5 py-2 rounded-full bg-[#EAF0F5] text-[#4A657A] border border-[#CEDBE6] font-medium hover:bg-[#DCE7EF]">重新整理</button>
@@ -662,13 +777,15 @@
 
       <div class="flex gap-2 overflow-x-auto hide-scrollbar border-b border-[#E3D5C6] pb-1">
         <button id="tutorBtnStudents" onclick="switchTutorTab('students')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#584236] text-[#FFFCF7]">學員關懷名單</button>
-        <button id="tutorBtnImport" onclick="switchTutorTab('import')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">批次匯入學生</button>
+        <button id="tutorBtnImport" onclick="switchTutorTab('import')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">批次匯入正式學員</button>
         <button id="tutorBtnErrata" onclick="switchTutorTab('errata')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">學生勘誤回報</button>
-        <button id="tutorBtnAnalytics" onclick="switchTutorTab('analytics')" class="tutor-tab-btn px-4 py-2 rounded-full font-medium text-xs bg-[#FFFCF7] text-[#6E5546] border border-[#DFCFC0]">高錯率魔王題 Top 15</button>
       </div>
 
       <div id="tutorTabStudents" class="paper-card rounded-[26px] p-5 space-y-4">
         <div class="flex flex-wrap gap-2.5">
+          <select id="tutorBatchTypeFilter" onchange="onTutorBatchTypeChange()" class="journal-input px-3.5 py-2 rounded-full text-xs font-medium">
+            <option value="ALL">全部班種</option>
+          </select>
           <select id="tutorBatchFilter" onchange="renderTutorStudentTable()" class="journal-input px-3.5 py-2 rounded-full text-xs font-medium">
             <option value="ALL">全部梯次班別</option>
           </select>
@@ -680,7 +797,7 @@
               <tr class="border-b border-[#E6D8C9] text-[#967D6C]">
                 <th class="py-2.5 px-2">燈號</th>
                 <th class="py-2.5 px-2">學號 / 姓名</th>
-                <th class="py-2.5 px-2">梯次</th>
+                <th class="py-2.5 px-2">班種 / 梯次</th>
                 <th class="py-2.5 px-2">最後上線</th>
                 <th class="py-2.5 px-2">刷題 / 正確率</th>
                 <th class="py-2.5 px-2">進度率</th>
@@ -694,16 +811,16 @@
       </div>
 
       <div id="tutorTabImport" class="hidden paper-card rounded-[26px] p-6 space-y-4">
-        <h3 class="font-serif-tc font-bold text-[#584236] text-base">批次新增／匯入學員帳號</h3>
+        <h3 class="font-serif-tc font-bold text-[#584236] text-base">批次新增／匯入正式學員帳號</h3>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-[#6E5546] mb-1">選擇所屬梯次代碼</label>
+            <label class="block text-xs font-medium text-[#6E5546] mb-1">選擇所屬正式梯次代碼</label>
             <select id="importBatchSelect" class="journal-input w-full px-3.5 py-2.5 rounded-2xl text-sm"></select>
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-[#6E5546] mb-1">貼上學生資料（每行一位，格式：學號,姓名,身分證末4碼，可直接從 Excel 複製三欄貼上）</label>
-          <textarea id="importRawTextarea" rows="7" placeholder="11602001,王小明,1234&#10;11602002,陳小華,0567" class="journal-input w-full p-3.5 rounded-2xl text-sm font-mono"></textarea>
+          <textarea id="importRawTextarea" rows="7" placeholder="26620001,王小明,1234&#10;26620002,陳小華,0567" class="journal-input w-full p-3.5 rounded-2xl text-sm font-mono"></textarea>
         </div>
         <button onclick="submitBatchImport()" class="px-6 py-3 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm shadow-sm">
           確認匯入名單
@@ -713,11 +830,6 @@
       <div id="tutorTabErrata" class="hidden paper-card rounded-[26px] p-5 space-y-3">
         <h3 class="font-serif-tc font-bold text-[#584236] text-base">學生回報題目勘誤紀錄（最新 50 筆）</h3>
         <div id="tutorErrataList" class="space-y-2.5"></div>
-      </div>
-
-      <div id="tutorTabAnalytics" class="hidden paper-card rounded-[26px] p-5 space-y-3">
-        <h3 class="font-serif-tc font-bold text-[#584236] text-base">全班高錯誤率魔王題 Top 15（每日凌晨 4 點自動彙整）</h3>
-        <div id="tutorAnalyticsList" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -743,7 +855,7 @@
         <label class="block text-xs font-medium text-[#6E5546] mb-1">補充說明</label>
         <textarea id="errataCommentInput" rows="3" placeholder="請簡述您的疑問，教研老師會盡快核對..." class="journal-input w-full p-3 rounded-2xl text-sm"></textarea>
       </div>
-      <button onclick="submitErrataReport()" class="w-full py-3 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] font-bold text-sm">送出回報</button>
+      <button id="errataSubmitBtn" onclick="submitErrataReport()" class="w-full py-3 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] disabled:opacity-60 text-[#FFFCF7] font-bold text-sm">送出回報</button>
     </div>
   </div>
 
@@ -767,25 +879,21 @@
       </div>
       <div>
         <label class="block text-xs font-medium text-[#6E5546] mb-1">電訪 / LINE 關懷紀錄備註</label>
-        <textarea id="careNoteInput" rows="4" placeholder="例如：12/16 已電訪關心，同學表示這週學校期中考，下週一恢復刷題。" class="journal-input w-full p-3 rounded-2xl text-sm"></textarea>
+        <textarea id="careNoteInput" rows="4" placeholder="例如：12/30 已電訪關心，同學表示這週學校期中考，下週一恢復刷題。" class="journal-input w-full p-3 rounded-2xl text-sm"></textarea>
       </div>
       <button onclick="saveStudentCare()" class="w-full py-3 rounded-full bg-[#584236] hover:bg-[#47342A] text-[#FFFCF7] font-bold text-sm">儲存關懷紀錄</button>
     </div>
   </div>
 
-  <!-- 頁尾文青紙膠帶跑馬燈（自動統一柔和配色、可關閉、刷題自動隱藏） -->
-  <footer id="footerTickerBar" class="fixed bottom-0 inset-x-0 z-30 h-9 flex items-center bg-[#F4EAE0]/95 backdrop-blur-md border-t border-[#E1D1C0] text-[#6E5546]">
-    <div class="shrink-0 pl-3 pr-2.5 flex items-center gap-1 border-r border-[#DECDBB] h-5">
-      <span class="w-3.5 h-3.5 inline-flex" data-doodle="sparkles"></span>
-      <span class="font-serif-tc text-[11px] font-semibold tracking-wider text-[#584236]">三元小語</span>
-    </div>
+  <!-- 頁尾跑馬燈（已拿掉「三元小語」標籤，加寬高度，還原 C25:C29 富文字顏色／粗體／底線／字級／底色膠囊） -->
+  <footer id="footerTickerBar" class="fixed bottom-0 inset-x-0 z-30 min-h-[38px] py-1.5 flex items-center bg-[#F4EAE0]/95 backdrop-blur-md border-t border-[#E1D1C0] text-[#6E5546]">
     <div class="flex-1 overflow-hidden">
       <div id="footerTickerTrack" class="ticker-track px-4">
-        <span class="text-xs tracking-wide">歡迎來到台南三元護理師自主刷題小站，慢慢來，每天進步一點點</span>
+        <span class="text-xs tracking-wide text-[#6E5546]">歡迎來到台南三元護理國考陪讀手帳，慢慢來，每天進步一點點</span>
       </div>
     </div>
     <button type="button" onclick="dismissTicker()" title="暫時收合公告列"
-      class="shrink-0 px-2.5 h-full text-[#967D6C] hover:text-[#584236] text-xs transition">
+      class="shrink-0 px-3 h-full text-[#967D6C] hover:text-[#584236] text-xs transition">
       ✕
     </button>
   </footer>
@@ -793,7 +901,6 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxmmBHKr_FBnktPgHdneHX_GCWMyoWJPmDDLrekdn_RkHiEMI4jdhr7tdTPg9fAxyt-/exec';
 
-    // 手繪風內嵌 SVG 小圖示庫（取自暖奶茶・可可線條・柔彩點綴）
     const DOODLES = {
       bear: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M12 24 C8 14, 18 9, 24 17 C29 14, 37 14, 41 17 C47 9, 57 14, 52 24 C57 32, 56 49, 44 54 C35 57, 29 57, 20 54 C8 49, 7 32, 12 24 Z" fill="#7D5A44" stroke="#584236" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="39" rx="10" ry="7.5" fill="#FBF3E8"/><circle cx="23" cy="32" r="2.2" fill="#2E1F18"/><circle cx="41" cy="32" r="2.2" fill="#2E1F18"/><ellipse cx="32" cy="36.5" rx="3" ry="2" fill="#3E2A20"/><path d="M29 40.5 Q32 43.2 35 40.5" fill="none" stroke="#3E2A20" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="18" cy="38" rx="3.8" ry="2.2" fill="#E6A993" opacity="0.65"/><ellipse cx="46" cy="38" rx="3.8" ry="2.2" fill="#E6A993" opacity="0.65"/></svg>`,
       flower: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 58 Q30 40 33 27" fill="none" stroke="#6E5546" stroke-width="1.8" stroke-linecap="round"/><path d="M32 47 Q20 44 17 34 Q27 36 32 44" fill="#DCE3C2" stroke="#6E5546" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 22 C23 11, 31 7, 32 15 C33 7, 42 11, 41 22 C41 29, 25 30, 24 22 Z" fill="#F6EAE2" stroke="#6E5546" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
@@ -811,12 +918,34 @@
       lockSmall: `<svg viewBox="0 0 20 20" fill="none" class="w-3.5 h-3.5 inline-block"><rect x="4" y="9" width="12" height="8" rx="2" fill="#EFE4D7" stroke="#967D6C" stroke-width="1.5"/><path d="M7 9 V6.5 A3 3 0 0 1 13 6.5 V9" stroke="#967D6C" stroke-width="1.5" stroke-linecap="round"/></svg>`
     };
 
+    const TRIAL_BG_META = {
+      '在校生': {
+        label: '學校／年級',
+        placeholder: '例：中華醫大-專四 / 敏惠-專五',
+        hint: '請填寫目前就讀的學校與年級'
+      },
+      '在職／已畢業': {
+        label: '服務領域／畢業校名',
+        placeholder: '例：醫院臨床 / 診所長照 / 轉職，或畢業校名',
+        hint: '在職或全職備考同學都可以填！可填醫院臨床／診所長照／轉職，或畢業校名如中華醫大、樹人醫專，免填醫院全名'
+      },
+      '其他': {
+        label: '簡單說明',
+        placeholder: '例：休學備考中 / 準備二技',
+        hint: '簡單寫下目前的備考狀態即可'
+      }
+    };
+
     function hydrateDoodles() {
       document.querySelectorAll('[data-doodle]').forEach(el => {
         const key = el.getAttribute('data-doodle');
         if (DOODLES[key]) el.innerHTML = DOODLES[key];
       });
     }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isTutorEntry = (urlParams.get('page') || '').trim().toLowerCase() === 'tutor';
+    const urlSrcParam = (urlParams.get('src') || '').trim();
 
     let appManifest = null;
     let currentStudent = null;
@@ -828,18 +957,45 @@
     let tutorData = null;
     let tutorLightFilter = 'ALL';
     let tickerDismissed = false;
+    let trialPromoDismissed = false;
+    let aiRunning = false;
 
     window.addEventListener('DOMContentLoaded', async () => {
       hydrateDoodles();
+      if (isTutorEntry) {
+        showView('tutorLoginView');
+      }
       await loadManifest();
+      applyUrlSourcePreset();
     });
+
+    function isSafeHttpUrl(url) {
+      const s = String(url || '').trim();
+      return /^https?:\/\/[^\s"'<>]+$/i.test(s);
+    }
+
+    function buildTrialPromoBtnHtml(extraClass = '') {
+      const promo = (appManifest && appManifest.trialPromo) ? appManifest.trialPromo : null;
+      if (!promo || !promo.url || !isSafeHttpUrl(promo.url)) return '';
+      const btnText = promo.btnText || '立即洽詢 / 報名正式班';
+      return `<a href="${escapeHtml(promo.url)}" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#B86F5B] hover:bg-[#A25D4A] text-[#FFFCF7] text-xs font-bold shadow-sm transition whitespace-nowrap ${extraClass}">
+        ${escapeHtml(btnText)} ↗
+      </a>`;
+    }
 
     function dismissTicker() {
       tickerDismissed = true;
       const bar = document.getElementById('footerTickerBar');
       if (bar) bar.classList.add('hidden');
-      document.body.classList.remove('pb-12');
+      document.body.classList.remove('pb-14');
       document.body.classList.add('pb-6');
+    }
+
+    function dismissTrialTopBanner() {
+      trialPromoDismissed = true;
+      const el = document.getElementById('trialPromoTopBanner');
+      if (el) el.classList.add('hidden');
     }
 
     async function callApi(action, payload = {}, loadingMsg = '') {
@@ -876,10 +1032,58 @@
       el.classList.remove('flex');
     }
 
+    function applyUrlSourcePreset() {
+      if (!urlSrcParam) return;
+      const sel = document.getElementById('trialSource');
+      if (!sel) return;
+      const low = urlSrcParam.toLowerCase();
+      let matchVal = '';
+      if (low.includes('line')) matchVal = 'LINE官方帳號';
+      else if (low.includes('ig') || low.includes('thread') || low.includes('ins')) matchVal = 'IG／Threads';
+      else if (low.includes('friend') || low.includes('同學') || low.includes('推薦')) matchVal = '同學推薦';
+      else if (low.includes('talk') || low.includes('講座') || low.includes('校')) matchVal = '校園講座';
+      else if (low.includes('desk') || low.includes('counter') || low.includes('櫃台')) matchVal = '櫃台詢問';
+      else if (low.includes('other') || low.includes('其他')) matchVal = '其他';
+      else {
+        const exact = Array.from(sel.options).find(o => o.value === urlSrcParam);
+        if (exact) matchVal = exact.value;
+      }
+      if (matchVal) sel.value = matchVal;
+    }
+
     function openTrialModal() {
+      document.getElementById('trialErrorBox').classList.add('hidden');
+      applyUrlSourcePreset();
+      updateTrialBackgroundField();
       const m = document.getElementById('trialModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
+    }
+
+    function closeTrialModal() {
+      const m = document.getElementById('trialModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function updateTrialBackgroundField() {
+      const identity = document.getElementById('trialIdentity').value;
+      const wrap = document.getElementById('trialBackgroundWrap');
+      const label = document.getElementById('trialBackgroundLabel');
+      const input = document.getElementById('trialBackground');
+      const hint = document.getElementById('trialBackgroundHint');
+      const meta = TRIAL_BG_META[identity];
+
+      if (!meta) {
+        wrap.classList.add('hidden');
+        input.required = false;
+        return;
+      }
+      wrap.classList.remove('hidden');
+      input.required = true;
+      label.innerHTML = `${escapeHtml(meta.label)} <span class="text-[#B86F5B]">*</span>`;
+      input.placeholder = meta.placeholder;
+      hint.textContent = meta.hint;
     }
 
     function showView(viewId) {
@@ -891,7 +1095,7 @@
       const tickerBar = document.getElementById('footerTickerBar');
       const hideFooter = (viewId === 'quizView') || tickerDismissed;
       if (tickerBar) tickerBar.classList.toggle('hidden', hideFooter);
-      document.body.classList.toggle('pb-12', !hideFooter);
+      document.body.classList.toggle('pb-14', !hideFooter);
       document.body.classList.toggle('pb-6', hideFooter);
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -905,10 +1109,11 @@
       document.title = appManifest.appTitle;
       document.getElementById('headerAppTitle').textContent = appManifest.appTitle;
       if (appManifest.loginIdPlaceholder) {
-     document.getElementById('loginSid').placeholder = appManifest.loginIdPlaceholder;
-   }
+        document.getElementById('loginSid').placeholder = appManifest.loginIdPlaceholder;
+      }
 
-      if (appManifest.popupOn && appManifest.popupMsg) {
+      // 若是 ?page=tutor 後台入口，不跳學生公告彈窗
+      if (!isTutorEntry && appManifest.popupOn && appManifest.popupMsg) {
         document.getElementById('popupContent').textContent = appManifest.popupMsg;
         const modal = document.getElementById('popupModal');
         modal.classList.remove('hidden');
@@ -920,8 +1125,8 @@
         const track = document.getElementById('posterTrack');
         track.innerHTML = appManifest.posters.map(id => `
           <div class="w-full shrink-0 snap-center flex justify-center bg-[#FFFCF7] p-2 sm:p-3">
-            <img src="https://lh3.googleusercontent.com/d/${id}"
-                 onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${id}&sz=w1600'"
+            <img src="https://lh3.googleusercontent.com/d/${escapeHtml(id)}"
+                 onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=${escapeHtml(id)}&sz=w1600'"
                  class="max-h-72 sm:max-h-96 w-auto max-w-full rounded-2xl object-contain" alt="台南三元活動與榜單海報" />
           </div>
         `).join('');
@@ -932,28 +1137,58 @@
         document.getElementById('trialEntryBox').classList.remove('hidden');
       }
 
+      // 依後端設定動態同步體驗身分別與來源管道（維持 3 類與 6 項）
+      if (Array.isArray(appManifest.trialIdentities) && appManifest.trialIdentities.length > 0) {
+        const idSel = document.getElementById('trialIdentity');
+        const prev = idSel.value;
+        idSel.innerHTML = `<option value="">請選擇身分別</option>` +
+          appManifest.trialIdentities.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+        if (prev) idSel.value = prev;
+      }
+      if (Array.isArray(appManifest.trialSources) && appManifest.trialSources.length > 0) {
+        const srcSel = document.getElementById('trialSource');
+        const prev = srcSel.value;
+        srcSel.innerHTML = `<option value="">請選擇從哪裡得知我們</option>` +
+          appManifest.trialSources.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+        if (prev) srcSel.value = prev;
+      }
+
       renderFooterTickers(appManifest.footerTickers || []);
     }
 
-    // 統一洗淨表格裡的高飽和跳色底色與亮字，收斂成溫柔可可奶茶跑馬燈
+    // 完整還原 C25:C29 富文字樣式（顏色、粗體、斜體、底線、字級、儲存格底色膠囊）
     function renderFooterTickers(tickers) {
       if (!tickers || tickers.length === 0) return;
       const track = document.getElementById('footerTickerTrack');
-      const sepDot = `<span class="inline-flex items-center mx-7 text-[#C58B76]" aria-hidden="true"><svg viewBox="0 0 16 16" class="w-3 h-3"><path d="M8 1 Q8.8 7 15 8 Q8.8 9 8 15 Q7.2 9 1 8 Q7.2 7 8 1 Z" fill="#E8CFA8" stroke="#9C7A64" stroke-width="1"/></svg></span>`;
+      const sepDot = `<span class="inline-flex items-center mx-6 text-[#C58B76]" aria-hidden="true"><svg viewBox="0 0 16 16" class="w-3 h-3"><path d="M8 1 Q8.8 7 15 8 Q8.8 9 8 15 Q7.2 9 1 8 Q7.2 7 8 1 Z" fill="#E8CFA8" stroke="#9C7A64" stroke-width="1"/></svg></span>`;
 
       const buildItemHtml = (t) => {
-        const segHtml = (t.segments || []).map(seg => {
-          const cleanText = String(seg.text || '')
-            .replace(/[🎉🔥💥⭐✨📢]/g, '')
-            .replace(/\s+/g, ' ');
-          const weightCls = seg.bold ? 'font-bold text-[#584236]' : 'font-normal text-[#6E5546]';
-          const italicCls = seg.italic ? 'italic' : '';
-          return `<span class="text-xs tracking-wide ${weightCls} ${italicCls}">${escapeHtml(cleanText)}</span>`;
+        const runs = (Array.isArray(t.runs) && t.runs.length > 0)
+          ? t.runs
+          : [{ text: t.text || '', color: t.color || '', bold: t.bold, italic: t.italic, size: t.size || 13, underline: false }];
+
+        const segHtml = runs.map(r => {
+          const txt = String(r.text || '');
+          if (!txt) return '';
+          const styles = [];
+          const col = r.color || t.color || (t.bg ? '#FFFFFF' : '#584236');
+          styles.push(`color:${escapeHtml(col)}`);
+          styles.push(`font-size:${Number(r.size || t.size || 13)}px`);
+          styles.push(`font-weight:${r.bold ? '700' : '400'}`);
+          if (r.italic) styles.push('font-style:italic');
+          if (r.underline) styles.push('text-decoration:underline');
+          styles.push('line-height:1.35');
+          return `<span style="${styles.join(';')}">${escapeHtml(txt)}</span>`;
         }).join('');
+
+        if (!segHtml.replace(/<[^>]+>/g, '').trim()) return '';
+        if (t.bg) {
+          return `<span class="inline-flex items-center px-3 py-0.5 rounded-full" style="background:${escapeHtml(t.bg)};">${segHtml}</span>`;
+        }
         return `<span class="inline-flex items-center">${segHtml}</span>`;
       };
 
-      const validItems = tickers.map(buildItemHtml).filter(html => html.replace(/<[^>]+>/g, '').trim().length > 0);
+      const validItems = tickers.map(buildItemHtml).filter(Boolean);
       if (validItems.length === 0) return;
       const singlePass = validItems.join(sepDot);
       track.innerHTML = `<span class="inline-flex items-center">${singlePass}${sepDot}</span><span class="inline-flex items-center">${singlePass}${sepDot}</span>`;
@@ -964,14 +1199,30 @@
     // =========================================================================
     async function handleStudentLogin(e) {
       e.preventDefault();
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
+
       const sid = document.getElementById('loginSid').value.trim();
       const last4 = document.getElementById('loginLast4').value.trim();
       const res = await callApi('studentLogin', { studentId: sid, last4 }, '驗證學員身分中...');
+
       if (!res.ok) {
-        alert(res.msg);
+        const promo = (appManifest && appManifest.trialPromo) ? appManifest.trialPromo : null;
+        let html = `<div>${escapeHtml(res.msg || '登入失敗，請稍後再試或聯繫台南三元學員客服。')}</div>`;
+        if (res.expired && res.isTrial && promo && promo.enabled && (promo.text || promo.url)) {
+          html += `
+            <div class="pt-2 border-t border-dashed border-[#DFB9AF] text-[#584236] space-y-2">
+              ${promo.text ? `<div>${escapeHtml(promo.text)}</div>` : ''}
+              ${buildTrialPromoBtnHtml()}
+            </div>`;
+        }
+        errBox.innerHTML = html;
+        errBox.classList.remove('hidden');
         return;
       }
+
       currentStudent = res.student;
+      trialPromoDismissed = false;
       selectedScheduleWeek = '';
       selectedStatsSubject = '';
       selectedTrendWeek = '';
@@ -980,16 +1231,52 @@
 
     async function handleTrialRegister(e) {
       e.preventDefault();
-      const phone = document.getElementById('trialPhone').value.trim();
+      const errBox = document.getElementById('trialErrorBox');
+      const submitBtn = document.getElementById('trialSubmitBtn');
+      errBox.classList.add('hidden');
+
+      const phone = document.getElementById('trialPhone').value.trim().replace(/[-\s]/g, '');
       const name = document.getElementById('trialName').value.trim();
       const last4 = document.getElementById('trialLast4').value.trim();
-      const res = await callApi('trialRegister', { phone, name, last4 }, '開通 3 日體驗帳號中...');
-      if (!res.ok) {
-        alert(res.msg);
+      const identityType = document.getElementById('trialIdentity').value;
+      const background = document.getElementById('trialBackground').value.trim();
+      const source = document.getElementById('trialSource').value;
+
+      if (!/^09\d{8}$/.test(phone)) {
+        errBox.textContent = '請輸入正確的 10 碼手機號碼（09 開頭）！';
+        errBox.classList.remove('hidden');
         return;
       }
-      document.getElementById('trialModal').classList.add('hidden');
+      if (!identityType || !background || !source) {
+        errBox.textContent = '請完整填寫身分別、背景資訊與來源管道！';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const res = await callApi('trialRegister', { phone, name, last4, identityType, background, source }, '開通 3 日體驗帳號中...');
+      submitBtn.disabled = false;
+
+      if (!res.ok) {
+        const promo = (appManifest && appManifest.trialPromo) ? appManifest.trialPromo : null;
+        let html = `<div>${escapeHtml(res.msg || '開通失敗，請確認資料後重試。')}</div>`;
+        if (res.isDuplicateTrial && promo && promo.enabled && (promo.text || promo.url)) {
+          html += `
+            <div class="pt-2 border-t border-dashed border-[#DFB9AF] text-[#584236] space-y-2">
+              ${promo.text ? `<div>${escapeHtml(promo.text)}</div>` : ''}
+              ${buildTrialPromoBtnHtml()}
+            </div>`;
+        } else if (res.alreadyOfficial) {
+          html += `<button type="button" onclick="closeTrialModal()" class="inline-flex px-3 py-1 rounded-full bg-[#584236] text-[#FFFCF7] text-[11px] font-bold">回登入頁用學號登入</button>`;
+        }
+        errBox.innerHTML = html;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      closeTrialModal();
       currentStudent = res.student;
+      trialPromoDismissed = false;
       selectedScheduleWeek = '';
       selectedStatsSubject = '';
       selectedTrendWeek = '';
@@ -998,6 +1285,7 @@
 
     function logoutStudent() {
       currentStudent = null;
+      trialPromoDismissed = false;
       selectedScheduleWeek = '';
       selectedStatsSubject = '';
       selectedTrendWeek = '';
@@ -1019,12 +1307,51 @@
       }
     }
 
+    function renderTrialPromoBanners() {
+      const s = currentStudent;
+      const promo = (appManifest && appManifest.trialPromo) ? appManifest.trialPromo : null;
+      const showTop = Boolean(s && s.isTrial && promo && promo.enabled && (promo.text || promo.url) && !trialPromoDismissed);
+
+      const topEl = document.getElementById('trialPromoTopBanner');
+      if (showTop) {
+        const daysNum = s.daysLeft;
+        const daysBadge = document.getElementById('trialPromoDaysBadge');
+        if (daysNum !== null && daysNum !== undefined && !isNaN(Number(daysNum))) {
+          daysBadge.textContent = Number(daysNum) <= 1 ? '免費體驗剩 1 天（今天到期）' : `免費體驗剩 ${daysNum} 天`;
+          daysBadge.classList.remove('hidden');
+        } else {
+          daysBadge.classList.add('hidden');
+        }
+        document.getElementById('trialPromoTopText').textContent = promo.text || '';
+        document.getElementById('trialPromoTopBtnWrap').innerHTML = buildTrialPromoBtnHtml();
+        topEl.classList.remove('hidden');
+      } else {
+        topEl.classList.add('hidden');
+      }
+
+      const showRes = Boolean(s && s.isTrial && promo && promo.enabled && (promo.text || promo.url));
+      const resEl = document.getElementById('trialPromoResultCard');
+      if (showRes) {
+        const daysNum = s.daysLeft;
+        document.getElementById('trialPromoResultDays').textContent =
+          (daysNum !== null && daysNum !== undefined && !isNaN(Number(daysNum)))
+            ? (Number(daysNum) <= 1 ? '免費體驗剩最後 1 天！' : `免費體驗還剩 ${daysNum} 天`)
+            : '免費體驗進行中';
+        document.getElementById('trialPromoResultText').textContent = promo.text || '';
+        document.getElementById('trialPromoResultBtnWrap').innerHTML = buildTrialPromoBtnHtml();
+        resEl.classList.remove('hidden');
+      } else {
+        resEl.classList.add('hidden');
+      }
+    }
+
     function refreshStudentDashUI() {
       const s = currentStudent;
       document.getElementById('stuNameDisplay').textContent = `${s.name} 同學`;
       document.getElementById('stuBatchBadge').textContent = s.batchName;
       document.getElementById('stuExpireDisplay').textContent = s.expireDate ? `帳號有效期限至 ${s.expireDate}` : '';
 
+      renderTrialPromoBanners();
       renderLightBanner();
 
       document.getElementById('kpiTotalAnswered').textContent = s.totalAnswered;
@@ -1040,30 +1367,66 @@
         ? `目前錯題本共有 <span class="font-num font-bold text-[#B86F5B] text-base">${wrongCount}</span> 題待複習。建議睡前留 5 分鐘慢慢清掉 10 題，答對後系統會自動移出喔。`
         : `太棒了，目前錯題本是空的！繼續保持穩穩的節奏就好。`;
 
-      // 無上限或填寫「全部／無限」時隱藏使用次數
-      const rawLimit = s.aiLimit;
-      const limitNum = Number(rawLimit);
-      const hasNumericLimit = rawLimit !== '' && rawLimit !== null && rawLimit !== undefined && String(rawLimit).trim() !== '' && !Number.isNaN(limitNum) && limitNum > 0;
-      const limitStr = hasNumericLimit ? `（已使用 ${s.aiUsed} / ${limitNum} 次）` : '';
-      document.getElementById('aiQuotaLabel').textContent = `根據您的單元作答數據，自動生成個人化讀書處方箋${limitStr}`;
-
-      if (s.lastAiReport) {
-        const box = document.getElementById('aiReportBox');
-        box.textContent = s.lastAiReport;
-        box.classList.remove('hidden');
-      } else {
-        document.getElementById('aiReportBox').classList.add('hidden');
-      }
-
+      refreshAiBearUI();
       renderWeeklyTrend();
       renderUnitStats();
     }
 
-    // =========================================================================
-    // 學生端溫柔燈號橫幅（搭配手繪小圖示，隱藏導師私密備註）
-    // =========================================================================
+    function refreshAiBearUI() {
+      const s = currentStudent;
+      if (!s) return;
+      const aiEnabled = !appManifest || appManifest.aiEnabled !== false;
+      const rawLimit = s.aiLimit;
+      const limitNum = Number(rawLimit);
+      const hasNumericLimit = rawLimit !== '' && rawLimit !== null && rawLimit !== undefined && String(rawLimit).trim() !== '' && !Number.isNaN(limitNum) && limitNum > 0;
+      const limitStr = hasNumericLimit ? `（已使用 ${s.aiUsed} / ${limitNum} 次）` : '';
+      document.getElementById('aiQuotaLabel').textContent = `幫你整理單元作答數據，開出專屬讀書處方箋${limitStr}`;
+
+      const btn = document.getElementById('aiRunBtn');
+      const bubble = document.getElementById('aiClickBubble');
+      const btnLabel = document.getElementById('aiBtnLabel');
+      const hint = document.getElementById('aiBtnHint');
+
+      if (!aiEnabled) {
+        btn.disabled = true;
+        bubble.classList.add('hidden');
+        btnLabel.textContent = '小熊目前暫停休息中';
+        hint.textContent = '稍後再來找小熊分析弱點喔';
+      } else if (aiRunning) {
+        btn.disabled = true;
+        bubble.classList.add('hidden');
+        btnLabel.textContent = '小熊正在幫你整理弱點…';
+        hint.textContent = '分析中，請稍候約 3～5 秒';
+      } else {
+        btn.disabled = false;
+        bubble.classList.remove('hidden');
+        btnLabel.textContent = s.lastAiReport ? '🔄 重新分析弱點' : '✨ 產生弱點分析';
+        hint.textContent = s.lastAiAt
+          ? `上次分析：${s.lastAiAt} · 建議做完新題目再按`
+          : '建議做完新題目再按 · 約需 3～5 秒';
+      }
+
+      const box = document.getElementById('aiReportBox');
+      if (s.lastAiReport) {
+        box.textContent = s.lastAiReport;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
     function renderLightBanner() {
       const s = currentStudent;
+      const badge = document.getElementById('stuLightBadge');
+      const banner = document.getElementById('stuLightBanner');
+
+      if (s.isTrial) {
+        badge.textContent = '體驗中';
+        badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FBEFE0] text-[#8C5E2E] border border-[#EED3B3]';
+        banner.classList.add('hidden');
+        return;
+      }
+
       const rawLight = String(s.light || '⚪ 正常學習');
       const isManual = Boolean(s.isManualLight);
       const totalAns = Number(s.totalAnswered || 0);
@@ -1102,9 +1465,7 @@
           bannerCls: 'bg-[#F3F6EA] border-[#DCE3C6] border-l-[#94A267] text-[#4C562E]',
           doodle: DOODLES.balloon,
           msg: '節奏很穩，表現超棒的。繼續保持這個步調，離上榜越來越近了',
-          btnText: '',
-          btnCls: '',
-          btnTab: ''
+          btnText: '', btnCls: '', btnTab: ''
         },
         white: {
           pill: '穩定推進中',
@@ -1119,11 +1480,9 @@
       };
 
       const cfg = configMap[state];
-      const badge = document.getElementById('stuLightBadge');
       badge.textContent = cfg.pill;
       badge.className = `text-[11px] font-medium px-2.5 py-0.5 rounded-full ${cfg.pillCls}`;
 
-      const banner = document.getElementById('stuLightBanner');
       banner.className = `rounded-2xl border border-l-4 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 ${cfg.bannerCls}`;
       banner.innerHTML = `
         <div class="flex items-center gap-2.5 min-w-0">
@@ -1132,6 +1491,7 @@
         </div>
         ${cfg.btnText ? `<button type="button" onclick="switchStudentTab('${cfg.btnTab}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${cfg.btnCls}">${escapeHtml(cfg.btnText)}</button>` : ''}
       `;
+      banner.classList.remove('hidden');
     }
 
     function switchStudentTab(tabName) {
@@ -1155,6 +1515,7 @@
       if (tabName === 'ai' && currentStudent) {
         renderWeeklyTrend();
         renderUnitStats();
+        refreshAiBearUI();
       }
     }
 
@@ -1192,13 +1553,10 @@
       if (groups.length === 0) return '';
       const now = new Date();
       const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-
       const todayGroup = groups.find(g => g.entries.some(e => parseScheduleDateMs(e.item.date) === todayMs));
       if (todayGroup) return todayGroup.key;
-
       const unfinishedGroup = groups.find(g => g.entries.some(e => e.item.isUnlocked && !e.item.isDone));
       if (unfinishedGroup) return unfinishedGroup.key;
-
       for (let i = groups.length - 1; i >= 0; i--) {
         if (groups[i].entries.some(e => e.item.isUnlocked)) return groups[i].key;
       }
@@ -1304,7 +1662,7 @@
     }
 
     // =========================================================================
-    // 自由刷題科目（隱藏未上架科目與總題數）
+    // 自由刷題科目
     // =========================================================================
     function renderFreeSubjectCards() {
       const grid = document.getElementById('freeSubjectGrid');
@@ -1332,7 +1690,7 @@
         return `
           <button type="button" onclick="selectFreeSubject('${escapeHtml(s.name)}')"
             class="px-4 py-3.5 rounded-2xl border text-left transition flex items-center gap-2.5 ${isSelected ? 'border-[#B86F5B] bg-[#F8EAE5]/70 ring-1 ring-[#B86F5B]' : 'bg-[#FFFDF9] border-[#E6D8C9] hover:border-[#C58B76] hover:bg-[#FAF2E8]'}">
-            <span class="w-3 h-3 rounded-full shrink-0 border border-[#6E5546]/30" style="background:${s.color}"></span>
+            <span class="w-3 h-3 rounded-full shrink-0 border border-[#6E5546]/30" style="background:${escapeHtml(s.color)}"></span>
             <span class="font-medium text-sm text-[#584236] truncate">${escapeHtml(s.name)}</span>
           </button>
         `;
@@ -1348,8 +1706,7 @@
 
       document.getElementById('selectedSubjLabel').textContent = subjName;
       const units = subjObj.units || [];
-      const container = document.getElementById('unitCheckboxList');
-      container.innerHTML = units.map(u => `
+      document.getElementById('unitCheckboxList').innerHTML = units.map(u => `
         <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E6D8C9] bg-[#FFFDF9] hover:bg-[#F7EFE6] cursor-pointer text-xs font-medium text-[#6E5546]">
           <input type="checkbox" name="unitChk" value="${escapeHtml(u)}" checked class="w-4 h-4 accent-[#B86F5B] shrink-0" />
           <span class="truncate">${escapeHtml(u)}</span>
@@ -1364,7 +1721,7 @@
     }
 
     // =========================================================================
-    // 第 1～10 週學習趨勢（手繪柔色 SVG 橫向折線＋題數短柱）
+    // 第 1～10 週學習趨勢
     // =========================================================================
     function getNormalizedWeeklyStats() {
       let raw = currentStudent && currentStudent.weeklyStats ? currentStudent.weeklyStats : null;
@@ -1401,13 +1758,8 @@
       const activeWeeks = weeks.filter(w => w.t > 0);
       const maxQ = Math.max(10, ...weeks.map(w => w.t));
 
-      const plotLeft = 40;
-      const plotRight = 576;
-      const plotTop = 30;
-      const plotBottom = 152;
-      const plotW = plotRight - plotLeft;
-      const plotH = plotBottom - plotTop;
-      const step = plotW / 9;
+      const plotLeft = 40, plotRight = 576, plotTop = 30, plotBottom = 152;
+      const plotW = plotRight - plotLeft, plotH = plotBottom - plotTop, step = plotW / 9;
 
       const ptCoords = weeks.map((w, i) => ({
         ...w,
@@ -1449,10 +1801,7 @@
         `;
       }).join('');
 
-      const barsSvg = ptCoords.map(p => p.t > 0 ? `
-        <rect x="${p.x - 11}" y="${plotBottom - p.barH}" width="22" height="${p.barH}" rx="6" fill="#C9D8E3" opacity="0.7" />
-      ` : '').join('');
-
+      const barsSvg = ptCoords.map(p => p.t > 0 ? `<rect x="${p.x - 11}" y="${plotBottom - p.barH}" width="22" height="${p.barH}" rx="6" fill="#C9D8E3" opacity="0.7" />` : '').join('');
       const activeCoords = ptCoords.filter(p => p.t > 0);
       const polylineSvg = activeCoords.length >= 2
         ? `<polyline points="${activeCoords.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#B86F5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`
@@ -1460,9 +1809,7 @@
 
       const dotsSvg = ptCoords.map(p => {
         const isSel = selectedTrendWeek === p.key;
-        if (p.t === 0) {
-          return `<circle cx="${p.x}" cy="${plotBottom}" r="3.2" fill="#DCCDC0" />`;
-        }
+        if (p.t === 0) return `<circle cx="${p.x}" cy="${plotBottom}" r="3.2" fill="#DCCDC0" />`;
         const isWarmup = p.t < 10;
         const r = isSel ? 6 : 4.8;
         const strokeCol = isWarmup ? '#D99D62' : '#FFFCF7';
@@ -1484,15 +1831,7 @@
         `;
       }).join('');
 
-      wrap.innerHTML = `
-        <svg viewBox="0 0 600 190" class="w-full min-w-[440px] h-[185px] select-none" role="img" aria-label="第1至10週學習趨勢圖">
-          ${gridLines}
-          ${barsSvg}
-          ${polylineSvg}
-          ${dotsSvg}
-          ${xLabelsAndHits}
-        </svg>
-      `;
+      wrap.innerHTML = `<svg viewBox="0 0 600 190" class="w-full min-w-[440px] h-[185px] select-none" role="img" aria-label="第1至10週學習趨勢圖">${gridLines}${barsSvg}${polylineSvg}${dotsSvg}${xLabelsAndHits}</svg>`;
 
       if (activeWeeks.length === 0) {
         tipBar.innerHTML = `尚未累積週次紀錄，完成第一次練習後便會自動長出曲線喔。`;
@@ -1521,7 +1860,7 @@
     }
 
     // =========================================================================
-    // 各科戰力與單元分布（A：科目按鈕切換＋雙欄緊湊格）
+    // 各科戰力與單元分布
     // =========================================================================
     function selectStatsSubject(subjName) {
       selectedStatsSubject = subjName;
@@ -1547,16 +1886,13 @@
         const dashIdx = fullKey.indexOf('-');
         const subj = dashIdx > -1 ? fullKey.slice(0, dashIdx).trim() : '其他';
         const unitName = dashIdx > -1 ? fullKey.slice(dashIdx + 1).trim() : fullKey.trim();
-        const c = Number(st.c || 0);
-        const t = Number(st.t || 0);
+        const c = Number(st.c || 0), t = Number(st.t || 0);
         if (!subjMap[subj]) {
           const found = manifestSubjs.find(m => m.name === subj);
           subjMap[subj] = {
             name: subj,
             color: (found && found.color) ? found.color : fallbackColors[Object.keys(subjMap).length % fallbackColors.length],
-            totalC: 0,
-            totalT: 0,
-            units: []
+            totalC: 0, totalT: 0, units: []
           };
         }
         subjMap[subj].totalC += c;
@@ -1576,22 +1912,16 @@
         const badgeText = isWarmup ? '暖身中' : `${sRate}%`;
 
         let styleCls = 'bg-[#FFFDF9] border-[#E6D8C9] text-[#6E5546] hover:bg-[#F5EDE3]';
-        if (isSel) {
-          styleCls = 'bg-[#584236] border-[#584236] text-[#FFFCF7]';
-        } else if (isWarmup) {
-          styleCls = 'bg-[#F5EFE7] border-[#E6D8C9] text-[#967D6C]';
-        } else if (sRate >= 80) {
-          styleCls = 'bg-[#EEF2E2] border-[#D2D9B8] text-[#5E693A]';
-        } else if (sRate >= 60) {
-          styleCls = 'bg-[#FBEFE0] border-[#EED3B3] text-[#8C5E2E]';
-        } else {
-          styleCls = 'bg-[#F8EAE5] border-[#EBCBC4] text-[#8D4B40]';
-        }
+        if (isSel) styleCls = 'bg-[#584236] border-[#584236] text-[#FFFCF7]';
+        else if (isWarmup) styleCls = 'bg-[#F5EFE7] border-[#E6D8C9] text-[#967D6C]';
+        else if (sRate >= 80) styleCls = 'bg-[#EEF2E2] border-[#D2D9B8] text-[#5E693A]';
+        else if (sRate >= 60) styleCls = 'bg-[#FBEFE0] border-[#EED3B3] text-[#8C5E2E]';
+        else styleCls = 'bg-[#F8EAE5] border-[#EBCBC4] text-[#8D4B40]';
 
         return `
           <button type="button" onclick="selectStatsSubject('${escapeHtml(s.name)}')"
             class="px-3.5 py-1.5 rounded-full border text-xs font-medium inline-flex items-center gap-1.5 transition ${styleCls}">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:${isSel ? '#F5E3B3' : s.color}"></span>
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${isSel ? '#F5E3B3' : escapeHtml(s.color)}"></span>
             <span>${escapeHtml(s.name)}</span>
             <span class="font-num font-bold opacity-90">${badgeText}</span>
           </button>
@@ -1599,8 +1929,7 @@
       }).join('');
 
       const activeUnits = subjMap[selectedStatsSubject].units.slice().sort((a, b) => {
-        const aWarm = a.t < 3 ? 1 : 0;
-        const bWarm = b.t < 3 ? 1 : 0;
+        const aWarm = a.t < 3 ? 1 : 0, bWarm = b.t < 3 ? 1 : 0;
         if (aWarm !== bWarm) return aWarm - bWarm;
         return a.rate - b.rate;
       });
@@ -1626,14 +1955,22 @@
     }
 
     async function triggerAiDiagnosis() {
-      const res = await callApi('runAiDiagnosis', { studentId: currentStudent.studentId }, '伴讀教練正在整理您的弱點章節...');
+      if (aiRunning || !currentStudent) return;
+      aiRunning = true;
+      refreshAiBearUI();
+
+      const res = await callApi('runAiDiagnosis', { studentId: currentStudent.studentId }, '小熊正在幫你整理弱點…');
+      aiRunning = false;
+
       if (!res.ok) {
+        refreshAiBearUI();
         alert(res.msg);
         return;
       }
       currentStudent.aiUsed = res.aiUsed;
       currentStudent.lastAiReport = res.report;
-      refreshStudentDashUI();
+      if (res.lastAiAt) currentStudent.lastAiAt = res.lastAiAt;
+      refreshAiBearUI();
     }
 
     // =========================================================================
@@ -1711,6 +2048,14 @@
       const modeMap = { schedule: '每日讀書進度', free: '自由自主練習', wrong: '錯題本重練', mock: '正式模擬考' };
       document.getElementById('quizModeBadge').textContent = modeMap[quizData.mode] || '自主練習';
 
+      const noticeBar = document.getElementById('quizNoticeBar');
+      if (quizData.notice) {
+        noticeBar.textContent = `💡 ${quizData.notice}`;
+        noticeBar.classList.remove('hidden');
+      } else {
+        noticeBar.classList.add('hidden');
+      }
+
       const timerEl = document.getElementById('mockTimerBadge');
       if (quizData.mode === 'mock' && quizData.mockMins > 0) {
         let remainingSec = quizData.mockMins * 60;
@@ -1773,7 +2118,7 @@
       document.getElementById('qStemContainer').innerHTML = formatRichContent(q.q);
 
       const letters = ['A', 'B', 'C', 'D'];
-      const optsHtml = (q.o || []).map((optText, oIdx) => {
+      document.getElementById('qOptionsContainer').innerHTML = (q.o || []).map((optText, oIdx) => {
         const letter = letters[oIdx];
         const isChosen = ansRecord && ansRecord.chosen === letter;
         const isCorrectOpt = (q.a || []).includes(letter);
@@ -1808,7 +2153,6 @@
           </button>
         `;
       }).join('');
-      document.getElementById('qOptionsContainer').innerHTML = optsHtml;
 
       const expBox = document.getElementById('qExplanationBox');
       if (ansRecord && !isMock) {
@@ -1890,8 +2234,7 @@
         if (matched && matched.week) return matched.week;
       }
       if (list.length > 0) {
-        const groups = groupScheduleByWeek(list);
-        return pickDefaultScheduleWeek(groups);
+        return pickDefaultScheduleWeek(groupScheduleByWeek(list));
       }
       return '';
     }
@@ -1918,13 +2261,12 @@
         };
       });
 
-      const weekHint = getCurrentWeekHintForQuiz();
       const res = await callApi('submitQuizResults', {
         studentId: currentStudent.studentId,
         batchCode: currentStudent.batchCode,
         mode: currentQuiz.mode,
         scheduleKey: currentQuiz.scheduleKey,
-        weekHint,
+        weekHint: getCurrentWeekHintForQuiz(),
         records
       }, '正在儲存作答成績與更新錯題本...');
 
@@ -1934,18 +2276,10 @@
         currentStudent.completionRate = res.summary.completionRate;
         currentStudent.wrongIds = res.summary.wrongIds;
         currentStudent.unitStats = res.summary.unitStats;
-        if (res.summary.scheduleList && res.summary.scheduleList.length > 0) {
-          currentStudent.scheduleList = res.summary.scheduleList;
-        }
-        if (res.summary.weeklyStats) {
-          currentStudent.weeklyStats = res.summary.weeklyStats;
-        }
-        if (res.summary.light) {
-          currentStudent.light = res.summary.light;
-        }
-        if (res.summary.isManualLight !== undefined) {
-          currentStudent.isManualLight = res.summary.isManualLight;
-        }
+        if (res.summary.scheduleList && res.summary.scheduleList.length > 0) currentStudent.scheduleList = res.summary.scheduleList;
+        if (res.summary.weeklyStats) currentStudent.weeklyStats = res.summary.weeklyStats;
+        if (res.summary.light) currentStudent.light = res.summary.light;
+        if (res.summary.isManualLight !== undefined) currentStudent.isManualLight = res.summary.isManualLight;
       }
 
       const totalQ = currentQuiz.questions.length;
@@ -1956,6 +2290,8 @@
       document.getElementById('resScore').textContent = `${score} 分`;
       document.getElementById('resCorrectRatio').textContent = `${correctCount} / ${totalQ}`;
       document.getElementById('resTimeSpent').textContent = timeStr;
+
+      renderTrialPromoBanners();
 
       const letters = ['A', 'B', 'C', 'D'];
       document.getElementById('resultReviewList').innerHTML = currentQuiz.questions.map((q, i) => {
@@ -1992,9 +2328,12 @@
     }
 
     async function submitErrataReport() {
+      const btn = document.getElementById('errataSubmitBtn');
       const q = currentQuiz.questions[currentQuiz.currentIndex];
       const issueType = document.getElementById('errataTypeSelect').value;
       const comment = document.getElementById('errataCommentInput').value.trim();
+
+      btn.disabled = true;
       const res = await callApi('reportErrata', {
         studentId: currentStudent.studentId,
         studentName: currentStudent.name,
@@ -2004,28 +2343,27 @@
         issueType,
         comment
       }, '傳送勘誤回報中...');
+      btn.disabled = false;
+
       document.getElementById('errataModal').classList.add('hidden');
       alert(res.msg || '已送出回報！');
     }
 
     // =========================================================================
-    // 班導師與行政後台邏輯
+    // 班導師與行政後台邏輯（班種＋梯次雙下拉動態篩選）
     // =========================================================================
     async function handleTutorLogin(e) {
       e.preventDefault();
       const username = document.getElementById('tutorUser').value.trim();
       const password = document.getElementById('tutorPass').value.trim();
       const res = await callApi('tutorLogin', { username, password }, '驗證管理權限中...');
-      if (!res.ok) {
-        alert(res.msg);
-        return;
-      }
+      if (!res.ok) { alert(res.msg); return; }
       await loadTutorDashboard();
       showView('tutorDashView');
     }
 
     async function loadTutorDashboard() {
-      const res = await callApi('getTutorDashboard', {}, '載入班級關懷與教研數據...');
+      const res = await callApi('getTutorDashboard', {}, '載入正式學員關懷資料...');
       if (!res.ok) { alert(res.msg); return; }
       tutorData = res;
 
@@ -2034,13 +2372,37 @@
       document.getElementById('tutorCountGreen').textContent = res.lightCounts.green;
       document.getElementById('tutorCountAll').textContent = (res.students || []).filter(s => s.status === '啟用').length;
 
-      const batchOptions = (res.batches || []).map(b => `<option value="${escapeHtml(b.code)}">${escapeHtml(b.code)}｜${escapeHtml(b.name)}</option>`).join('');
-      document.getElementById('tutorBatchFilter').innerHTML = `<option value="ALL">全部梯次班別</option>` + batchOptions;
-      document.getElementById('importBatchSelect').innerHTML = batchOptions;
+      const typeSel = document.getElementById('tutorBatchTypeFilter');
+      const prevType = typeSel.value || 'ALL';
+      const types = Array.isArray(res.batchTypes) ? res.batchTypes : [];
+      typeSel.innerHTML = `<option value="ALL">全部班種</option>` +
+        types.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      typeSel.value = types.includes(prevType) ? prevType : 'ALL';
 
+      const importOptions = (res.batches || []).map(b =>
+        `<option value="${escapeHtml(b.code)}">${escapeHtml(b.code)}｜${escapeHtml(b.name)}</option>`
+      ).join('');
+      document.getElementById('importBatchSelect').innerHTML = importOptions;
+
+      populateTutorBatchDropdown();
       renderTutorStudentTable();
       renderTutorErrataList();
-      renderTutorAnalyticsList();
+    }
+
+    function onTutorBatchTypeChange() {
+      populateTutorBatchDropdown();
+      renderTutorStudentTable();
+    }
+
+    function populateTutorBatchDropdown() {
+      if (!tutorData) return;
+      const typeFilter = document.getElementById('tutorBatchTypeFilter').value || 'ALL';
+      const batchSel = document.getElementById('tutorBatchFilter');
+      const prevBatch = batchSel.value || 'ALL';
+      const batches = (tutorData.batches || []).filter(b => typeFilter === 'ALL' || b.batchType === typeFilter);
+      batchSel.innerHTML = `<option value="ALL">全部梯次班別</option>` +
+        batches.map(b => `<option value="${escapeHtml(b.code)}">${escapeHtml(b.code)}｜${escapeHtml(b.name)}</option>`).join('');
+      batchSel.value = batches.some(b => b.code === prevBatch) ? prevBatch : 'ALL';
     }
 
     function filterTutorStudents(lightEmoji) {
@@ -2050,7 +2412,7 @@
     }
 
     function switchTutorTab(tab) {
-      ['students', 'import', 'errata', 'analytics'].forEach(t => {
+      ['students', 'import', 'errata'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById('tutorTab' + cap).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('tutorBtn' + cap);
@@ -2064,10 +2426,12 @@
 
     function renderTutorStudentTable() {
       if (!tutorData) return;
-      const batchFilter = document.getElementById('tutorBatchFilter').value;
+      const typeFilter = document.getElementById('tutorBatchTypeFilter').value || 'ALL';
+      const batchFilter = document.getElementById('tutorBatchFilter').value || 'ALL';
       const keyword = document.getElementById('tutorSearchInput').value.trim().toLowerCase();
 
       const filtered = (tutorData.students || []).filter(s => {
+        if (typeFilter !== 'ALL' && s.batchType !== typeFilter) return false;
         if (batchFilter !== 'ALL' && s.batchCode !== batchFilter) return false;
         if (tutorLightFilter !== 'ALL' && !s.effectiveLight.includes(tutorLightFilter)) return false;
         if (keyword && !s.name.toLowerCase().includes(keyword) && !s.studentId.toLowerCase().includes(keyword)) return false;
@@ -2075,6 +2439,11 @@
       });
 
       const tbody = document.getElementById('tutorStudentTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-[#967D6C]">目前沒有符合篩選條件的正式學員。</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = filtered.map(s => `
         <tr class="hover:bg-[#FAF2E8]/60">
           <td class="py-2.5 px-2 font-medium whitespace-nowrap">${escapeHtml(s.effectiveLight)}</td>
@@ -2082,7 +2451,10 @@
             <div class="font-medium text-[#584236]">${escapeHtml(s.name)}</div>
             <div class="text-[11px] font-num text-[#967D6C]">${escapeHtml(s.studentId)}</div>
           </td>
-          <td class="py-2.5 px-2 whitespace-nowrap text-[#6E5546]">${escapeHtml(s.batchCode)}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap">
+            <div class="text-[#584236]">${escapeHtml(s.batchCode)}</div>
+            ${s.batchType ? `<div class="text-[10.5px] text-[#4A657A]">${escapeHtml(s.batchType)}</div>` : ''}
+          </td>
           <td class="py-2.5 px-2 whitespace-nowrap font-num text-[#967D6C]">${escapeHtml(s.lastLogin)}</td>
           <td class="py-2.5 px-2 whitespace-nowrap font-num font-bold">${s.totalAnswered} 題 / <span class="${s.accuracy < 50 && s.totalAnswered >= 10 ? 'text-[#B86F5B]' : 'text-[#6E7C43]'}">${s.accuracy}%</span></td>
           <td class="py-2.5 px-2 whitespace-nowrap font-num font-bold text-[#4A657A]">${s.completionRate}%</td>
@@ -2120,7 +2492,7 @@
       const batchCode = document.getElementById('importBatchSelect').value;
       const rawLinesText = document.getElementById('importRawTextarea').value.trim();
       if (!rawLinesText) { alert('請先貼上學生名單資料！'); return; }
-      const res = await callApi('batchImportStudents', { batchCode, rawLinesText }, '正在批次建檔學員帳號...');
+      const res = await callApi('batchImportStudents', { batchCode, rawLinesText }, '正在批次建檔正式學員帳號...');
       alert(res.msg);
       if (res.ok) {
         document.getElementById('importRawTextarea').value = '';
@@ -2142,25 +2514,10 @@
             <span class="text-[#967D6C]">${escapeHtml(e.time)} · ${escapeHtml(e.studentName)}</span>
           </div>
           <div class="text-[#584236]">${escapeHtml(e.comment || '（未填寫文字說明）')}</div>
-        </div>
-      `).join('');
-    }
-
-    function renderTutorAnalyticsList() {
-      const list = (tutorData && tutorData.topWrongQuestions) ? tutorData.topWrongQuestions : [];
-      const container = document.getElementById('tutorAnalyticsList');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="text-xs text-[#967D6C] py-4">累積作答人次達標後，每日凌晨 4 點會自動彙整高錯率題目排行。</div>`;
-        return;
-      }
-      container.innerHTML = list.map((q, i) => `
-        <div class="p-3.5 rounded-2xl border border-[#E6D8C9] bg-[#FFFDF9] text-xs space-y-1">
-          <div class="flex flex-wrap justify-between gap-2 font-bold">
-            <span class="text-[#584236]">#${i + 1} [${escapeHtml(q.subject)}-${escapeHtml(q.unit)}] ${escapeHtml(q.qId)}</span>
-            <span class="font-num text-[#B86F5B]">錯誤率 ${q.errRate}%（錯 ${q.wrong}/${q.total} 次）</span>
+          <div class="flex flex-wrap gap-1.5 pt-0.5 text-[10.5px]">
+            <span class="px-2 py-0.5 rounded-full bg-[#F3E9DE] text-[#6E5546]">處理：${escapeHtml(e.status || '待處理')}</span>
+            ${e.replyStatus ? `<span class="px-2 py-0.5 rounded-full bg-[#EAF0F5] text-[#4A657A]">回覆：${escapeHtml(e.replyStatus)}</span>` : ''}
           </div>
-          <div class="text-[#6E5546]">${escapeHtml(q.stemPreview)}</div>
-          <div class="text-[#967D6C]">正解：${escapeHtml(q.ans)} ｜ 選項分佈：${escapeHtml(q.dist)}</div>
         </div>
       `).join('');
     }
@@ -2171,7 +2528,6 @@
     function formatRichContent(rawText) {
       if (rawText === null || rawText === undefined) return '';
       const str = String(rawText);
-
       const lines = str.split(/\r?\n/);
       const outputBlocks = [];
       let tableBuffer = [];
